@@ -9,7 +9,7 @@ const repos = process.argv.slice(2).map((dir) => {
   const path = resolve(dir);
   let raw = "";
   try {
-    raw = execFileSync("git", ["-C", path, "log", `--pretty=format:${SEP}%h|%aI|%an|%s`, "--numstat"], { encoding: "utf8" });
+    raw = execFileSync("git", ["-C", path, "log", `--pretty=format:${SEP}%h|%aI|%an|%s`, "--numstat"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
   } catch { /* no commits yet */ }
   const commits = raw.split(SEP).filter(Boolean).map((block) => {
     const [head, ...lines] = block.trim().split("\n");
