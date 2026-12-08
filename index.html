@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestIt · Mission Control</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">Nest<b>It</b></span><span class="sub">Mission Control</span></div>
+  <div class="meta" id="meta"></div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#decisions">Decisions</a>
+  <a href="#agents">Agents</a><a href="#code">Code</a><a href="#phases">Phases</a>
+</nav>
+<main id="view" tabindex="-1"></main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="data/mission.js"></script>
+<script src="data/git.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
