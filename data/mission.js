@@ -9,7 +9,7 @@ window.MISSION = {
     name: "NestIt",
     tagline: "Right place. Right people.",
     github: "makhijafalguni110",
-    updated: "2026-12-08T14:14:10Z",
+    updated: "2026-12-10T07:20:25Z",
   },
 
   phases: [
@@ -156,6 +156,13 @@ window.MISSION = {
     { id: "E016", ts: "2026-12-08T14:14:00Z", phase: "P1", agent: "supervisor", type: "action",
       title: "Built Mission Control v1",
       files: ["index.html", "styles.css", "app.js", "data/mission.js", "scripts/collect-git.mjs"] },
+
+    { id: "E019", ts: "2026-12-10T07:20:25Z", phase: "P1", agent: "supervisor", type: "decision",
+      title: "Mission Control redesigned as a plain, dense internal tool",
+      business: "An internal dashboard should be fast to scan: tables, a sidebar and a log, not decorative cards.",
+      psychology: "Founder said v1 'looked AI-made'. The cream + terracotta card style is a recognisable AI-tool look, so it was replaced with a neutral, conventional layout.",
+      alternatives: ["Keep v1 card design — founder rejected it"],
+      decidedBy: "founder + supervisor", confidence: "high", evidence: "Founder feedback" },
 
     { id: "E017", ts: "2026-12-08T14:00:00Z", phase: "P0", agent: "supervisor", type: "issue", status: "open", owner: "founder",
       title: "No access to github.com/makhijafalguni110 from this session",

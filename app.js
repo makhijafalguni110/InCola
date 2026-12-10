@@ -3,98 +3,105 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const agentName = (id) => (M.agents.find((a) => a.id === id) || { name: id }).name;
+  const dateOnly = (ts) => /^\d{4}-\d{2}-\d{2}$/.test(ts);
   const fmt = (ts) => {
-    if (!ts) return "";
-    if (/^\d{4}-\d{2}-\d{2}$/.test(ts)) return new Date(ts + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + " · time not recorded";
-    return new Date(ts).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";
+    if (!ts) return "—";
+    if (dateOnly(ts)) return new Date(ts + "T00:00:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short" }) + " --:--";
+    return new Date(ts).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }).replace(",", "");
   };
-  const sorted = [...M.events].sort((a, b) => (b.ts > a.ts ? 1 : -1));
-  const count = (t) => M.events.filter((e) => e.type === t).length;
-  const openIssues = M.events.filter((e) => e.type === "issue" && e.status !== "resolved");
+  const events = [...M.events].sort((a, b) => (b.ts > a.ts ? 1 : -1));
+  const of = (t) => events.filter((e) => e.type === t);
+  const open = of("issue").filter((e) => e.status !== "resolved");
   const commits = G.repos.reduce((s, r) => s + r.commits.length, 0);
-  const current = M.phases.filter((p) => p.status === "in_progress").map((p) => p.id).join(" + ") || "—";
 
-  $("#meta").textContent = `Current: ${current} · Log updated ${fmt(M.project.updated)}`;
+  const pages = [
+    ["overview", "Overview", ""], ["log", "Activity log", events.length], ["decisions", "Decisions", of("decision").length],
+    ["agents", "Agents", M.agents.length], ["code", "Code", commits], ["phases", "Phases", M.phases.length],
+  ];
+  $("#nav").innerHTML = pages.map(([id, label, n]) => `<a href="#${id}">${label}<span>${n}</span></a>`).join("");
+  $("#foot").innerHTML = `Log updated<br><span class="mono">${fmt(M.project.updated)} IST</span>`;
 
-  const tags = (e) => `<span class="pill t-${e.type}">${e.type}</span><span class="pill">${esc(e.phase)}</span><span class="pill">${esc(agentName(e.agent))}</span>${e.status ? `<span class="pill">${esc(e.status)}</span>` : ""}`;
-  const lens = (e) => (e.business || e.psychology) ? `<div class="lens"><div><b>Business lens</b>${esc(e.business)}</div><div><b>Psychology lens</b>${esc(e.psychology)}</div></div>` : "";
-  const alts = (e) => e.alternatives?.length ? `<ul class="alts">${e.alternatives.map((a) => `<li>Rejected: ${esc(a)}</li>`).join("")}</ul>` : "";
-  const evRow = (e, full) => `<div class="ev"><div class="when">${fmt(e.ts)}</div><div>
-    <div class="title">${esc(e.title)}</div><div class="tags">${tags(e)}</div>
-    ${full ? lens(e) + alts(e) : ""}
-    ${e.detail ? `<p class="small">${esc(e.detail)}</p>` : ""}${e.note ? `<p class="small muted">Note: ${esc(e.note)}</p>` : ""}
-    ${e.files ? `<p class="small muted">Files: ${e.files.map((f) => `<code>${esc(f)}</code>`).join(" ")}</p>` : ""}</div></div>`;
+  const head = (title, sub = "") => `<div class="head"><h1>${title}</h1><span class="muted">${sub}</span></div>`;
+  const type = (t) => `<span class="type ${t}">${t}</span>`;
+
+  // One expandable row per event; the body shows the reasoning.
+  const COLS = "92px 84px 1fr 150px 46px";
+  const rows = (list) => !list.length ? `<div class="empty">No entries.</div>` :
+    `<div class="rows" style="--cols:${COLS}"><div class="hdr"><span>Time (IST)</span><span>Type</span><span>Event</span><span>Agent</span><span>Phase</span></div>${list.map((e) => {
+      const body = [
+        e.business && `<div><h4>Business lens</h4><p>${esc(e.business)}</p></div>`,
+        e.psychology && `<div><h4>Psychology lens</h4><p>${esc(e.psychology)}</p></div>`,
+        e.alternatives?.length && `<div><h4>Rejected</h4><ul>${e.alternatives.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>`,
+        (e.decidedBy || e.confidence) && `<div><h4>Decided by · confidence</h4><p>${esc(e.decidedBy || "—")} · ${esc(e.confidence || "—")}</p></div>`,
+        e.detail && `<div class="full"><h4>Detail</h4><p>${esc(e.detail)}</p></div>`,
+        e.note && `<div class="full"><h4>Risk</h4><p>${esc(e.note)}</p></div>`,
+        e.files && `<div class="full"><h4>Files</h4><p>${e.files.map((f) => `<code>${esc(f)}</code>`).join(" ")}</p></div>`,
+        e.evidence && `<div class="full"><h4>Evidence</h4><p class="muted">${esc(e.evidence)}</p></div>`,
+      ].filter(Boolean).join("");
+      return `<details><summary><span class="mono muted">${fmt(e.ts)}</span>${type(e.type)}<span class="t">${esc(e.title)}${e.status ? ` <span class="muted">· ${esc(e.status)}</span>` : ""}</span><span class="muted">${esc(agentName(e.agent))}</span><span class="mono muted">${esc(e.phase)}</span></summary>${body ? `<div class="detail">${body}</div>` : ""}</details>`;
+    }).join("")}</div>`;
+
+  const phaseTable = (list) => `<table><thead><tr><th>ID</th><th>Phase</th><th>Status</th><th style="width:34%">Progress</th></tr></thead><tbody>${list.map((p) => {
+    const d = p.deliverables, n = d.filter((x) => x.done).length;
+    return `<tr><td class="mono">${p.id}</td><td>${esc(p.name)}<div class="muted">${esc(p.goal)}</div></td><td>${p.status.replace("_", " ")}</td>
+      <td>${d.length ? `<div class="prog"><div class="bar"><i style="width:${(n / d.length) * 100}%"></i></div><span class="mono">${n}/${d.length}</span></div>` : `<span class="muted">—</span>`}</td></tr>`;
+  }).join("")}</tbody></table>`;
 
   const views = {
     overview() {
-      const byAgent = M.agents.map((a) => ({ a, n: M.events.filter((e) => e.agent === a.id).length })).filter((x) => x.n);
-      const max = Math.max(...byAgent.map((x) => x.n), 1);
-      const tile = (n, l) => `<div class="card stat"><div class="n">${n}</div><div class="l">${l}</div></div>`;
-      return `<div class="grid g4">${tile(count("decision"), "Decisions logged")}${tile(count("action"), "Actions logged")}${tile(openIssues.length, "Open issues")}${tile(commits || "0", "Commits (from git)")}</div>
-      ${openIssues.filter((e) => e.owner === "founder").length ? `<h2>Needs your attention</h2><div class="grid">${openIssues.filter((e) => e.owner === "founder").map((e) => `<div class="card attention"><b>${esc(e.title)}</b><p class="small">${esc(e.detail)}</p></div>`).join("")}</div>` : ""}
-      <h2>Where we are</h2><div class="grid g2">${M.phases.filter((p) => p.status === "in_progress").map(phaseCard).join("")}</div>
-      <div class="grid g2"><div><h2>Log entries by agent</h2><div class="card bars">${byAgent.map((x) =>
-        `<div class="bar" data-tip="${esc(x.a.name)}: ${x.n} entries (${M.events.filter((e) => e.agent === x.a.id && e.type === "decision").length} decisions)"><span>${esc(x.a.name)}</span><div class="track"><div class="fill" style="width:${(x.n / max) * 100}%"></div></div><span class="v">${x.n}</span></div>`).join("")}</div></div>
-      <div><h2>Latest</h2><div class="card">${sorted.slice(0, 5).map((e) => evRow(e)).join("")}</div></div></div>`;
+      const byAgent = M.agents.map((a) => [a, events.filter((e) => e.agent === a.id).length]).filter((x) => x[1]);
+      const max = Math.max(...byAgent.map((x) => x[1]), 1);
+      return head("Overview", esc(M.project.tagline)) +
+        `<div class="box kpis"><div><b>${of("decision").length}</b><span>Decisions</span></div><div><b>${of("action").length}</b><span>Actions</span></div><div><b>${open.length}</b><span>Open issues</span></div><div><b>${commits}</b><span>Commits (git)</span></div></div>` +
+        (open.length ? `<h2>Action needed</h2><div class="box"><table><thead><tr><th>Issue</th><th>Owner</th></tr></thead><tbody>${open.map((e) => `<tr><td><span class="type issue"></span> ${esc(e.title)}<div class="muted">${esc(e.detail)}</div></td><td>${esc(e.owner || "—")}</td></tr>`).join("")}</tbody></table></div>` : "") +
+        `<h2>Phases</h2><div class="box">${phaseTable(M.phases)}</div>` +
+        `<h2>Entries by agent</h2><div class="box"><table><tbody>${byAgent.map(([a, n]) => `<tr data-tip="${esc(a.name)}: ${n} entries"><td style="width:160px">${esc(a.name)}</td><td><div class="prog"><div class="bar"><i style="width:${(n / max) * 100}%"></i></div><span class="mono">${n}</span></div></td></tr>`).join("")}</tbody></table></div>` +
+        `<h2>Recent activity</h2><div class="box">${rows(events.slice(0, 6))}</div>`;
     },
-    timeline() {
-      const opt = (arr) => arr.map((v) => `<option value="${esc(v[0])}">${esc(v[1])}</option>`).join("");
+    log() {
       setTimeout(() => {
         const run = () => {
-          const a = $("#fA").value, t = $("#fT").value, p = $("#fP").value, q = $("#fQ").value.toLowerCase();
-          const list = sorted.filter((e) => (!a || e.agent === a) && (!t || e.type === t) && (!p || e.phase === p) && (!q || JSON.stringify(e).toLowerCase().includes(q)));
-          $("#tl").innerHTML = list.length ? list.map((e) => evRow(e, true)).join("") : `<div class="empty">Nothing matches these filters.</div>`;
+          const a = $("#fA").value, t = $("#fT").value, q = $("#fQ").value.toLowerCase();
+          $("#list").innerHTML = rows(events.filter((e) => (!a || e.agent === a) && (!t || e.type === t) && (!q || JSON.stringify(e).toLowerCase().includes(q))));
         };
-        ["#fA", "#fT", "#fP", "#fQ"].forEach((s) => $(s).addEventListener("input", run)); run();
+        ["#fA", "#fT", "#fQ"].forEach((s) => $(s).addEventListener("input", run)); run();
       });
-      const phases = [...new Set(M.events.map((e) => e.phase))];
-      return `<div class="filters"><select id="fA" aria-label="Agent"><option value="">All agents</option>${opt(M.agents.map((a) => [a.id, a.name]))}</select>
-        <select id="fT" aria-label="Type"><option value="">All types</option>${opt(["decision", "action", "milestone", "issue"].map((x) => [x, x]))}</select>
-        <select id="fP" aria-label="Phase"><option value="">All phases</option>${opt(phases.map((x) => [x, x]))}</select>
-        <input id="fQ" type="search" placeholder="Search the log…" aria-label="Search"></div><div class="card" id="tl"></div>`;
+      return head("Activity log", "Click a row for the reasoning") +
+        `<div class="filters"><select id="fA" aria-label="Agent"><option value="">All agents</option>${M.agents.map((a) => `<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select>
+        <select id="fT" aria-label="Type"><option value="">All types</option>${["decision", "action", "milestone", "issue"].map((x) => `<option>${x}</option>`).join("")}</select>
+        <input id="fQ" type="search" placeholder="Search…" aria-label="Search"></div><div class="box" id="list"></div>`;
     },
-    decisions() {
-      return `<p class="muted">Every decision, judged through both lenses, with the options we turned down.</p><div class="grid g2">${sorted.filter((e) => e.type === "decision").map((e) =>
-        `<div class="card"><div class="tags">${tags(e)}<span class="pill">confidence: ${esc(e.confidence || "—")}</span></div><h3 style="margin:8px 0 0;font-size:16px">${esc(e.title)}</h3>
-        <p class="small muted" style="margin:2px 0">${fmt(e.ts)} · decided by ${esc(e.decidedBy || agentName(e.agent))}</p>${lens(e)}${alts(e)}
-        ${e.note ? `<p class="small">⚠ ${esc(e.note)}</p>` : ""}<p class="small muted">Evidence: ${esc(e.evidence || "—")}</p></div>`).join("")}</div>`;
-    },
+    decisions() { return head("Decisions", "Each judged through the business and psychology lens") + `<div class="box">${rows(of("decision"))}</div>`; },
     agents() {
-      return `<div class="grid g2">${M.agents.map((a) => {
-        const evs = sorted.filter((e) => e.agent === a.id);
-        return `<div class="card"><b>${esc(a.name)}</b> <span class="pill">${esc(a.model)}</span><p class="small">${esc(a.role)}</p>
-          <p class="small muted">${evs.length ? `${evs.length} log entries · last: ${esc(evs[0].title)}` : "Not used yet — no entries."}</p></div>`;
-      }).join("")}</div>`;
+      return head("Agents") + `<div class="box"><table><thead><tr><th>Agent</th><th>Model</th><th class="hide-sm">Role</th><th>Entries</th><th>Last activity</th></tr></thead><tbody>${M.agents.map((a) => {
+        const ev = events.filter((e) => e.agent === a.id);
+        return `<tr><td>${esc(a.name)}</td><td class="mono">${esc(a.model)}</td><td class="muted hide-sm">${esc(a.role)}</td><td class="mono">${ev.length}</td><td class="muted">${ev[0] ? esc(ev[0].title) : "Not used yet"}</td></tr>`;
+      }).join("")}</tbody></table></div>`;
     },
     code() {
-      if (!commits) return `<div class="card empty">No commits found yet. Run <code>node scripts/collect-git.mjs ../NestIt .</code> after work is committed.</div>`;
-      return `<p class="muted">Pulled from real git history (generated ${fmt(G.generatedAt)}) — an independent check on the log.</p>` + G.repos.map((r) => `<h2>${esc(r.name)} · ${r.commits.length} commits</h2><div class="card"><table>
-        <tr><th>Commit</th><th>When</th><th>What</th><th>Files</th><th>+/−</th></tr>${r.commits.map((c) => `<tr><td><code>${esc(c.hash)}</code></td><td class="small">${fmt(c.date)}</td><td>${esc(c.subject)}</td><td>${c.files.length}</td><td class="small"><span style="color:var(--sage-ink)">+${c.insertions}</span> <span style="color:var(--crit)">−${c.deletions}</span></td></tr>`).join("")}</table></div>`).join("");
+      const sub = commits ? `From git history · generated ${fmt(G.generatedAt)} IST` : "";
+      if (!commits) return head("Code") + `<div class="box empty">No commits yet. Run <code>node scripts/collect-git.mjs ../NestIt .</code></div>`;
+      return head("Code", sub) + G.repos.map((r) => `<h2>${esc(r.name)} <span class="muted">· ${r.commits.length} commits</span></h2><div class="box"><table><thead><tr><th>Commit</th><th>Time (IST)</th><th>Message</th><th>Files</th><th>Lines</th></tr></thead><tbody>${r.commits.map((c) =>
+        `<tr><td class="mono">${esc(c.hash)}</td><td class="mono muted">${fmt(c.date)}</td><td>${esc(c.subject)}</td><td class="mono">${c.files.length}</td><td class="mono"><span style="color:var(--green)">+${c.insertions}</span> <span style="color:var(--accent)">−${c.deletions}</span></td></tr>`).join("")}</tbody></table></div>`).join("");
     },
-    phases() { return `<div class="grid g2">${M.phases.map(phaseCard).join("")}</div>`; },
+    phases() {
+      return head("Phases") + `<div class="box">${phaseTable(M.phases)}</div>` + M.phases.filter((p) => p.deliverables.length).map((p) =>
+        `<h2>${p.id} · ${esc(p.name)}</h2><div class="box"><ul class="checks">${p.deliverables.map((d) => `<li class="${d.done ? "done" : ""}">${esc(d.text)}</li>`).join("")}</ul></div>`).join("");
+    },
   };
 
-  function phaseCard(p) {
-    const d = p.deliverables, done = d.filter((x) => x.done).length;
-    return `<div class="card"><div class="tags"><span class="pill">${esc(p.id)}</span><span class="pill s-${p.status}">${p.status.replace("_", " ")}</span></div>
-      <h3 style="margin:8px 0 2px;font-size:16px">${esc(p.name)}</h3><p class="small muted" style="margin:0">${esc(p.goal)}</p>
-      ${d.length ? `<div class="progress" aria-label="${done} of ${d.length} done"><i style="width:${(done / d.length) * 100}%"></i></div><span class="small muted">${done} of ${d.length} done</span>
-      <ul class="check">${d.map((x) => `<li class="${x.done ? "done" : ""}">${esc(x.text)}</li>`).join("")}</ul>` : `<p class="small muted">Not started.</p>`}</div>`;
-  }
-
   function route() {
-    const name = (location.hash.slice(1) || "overview");
-    const v = views[name] ? name : "overview";
+    const v = views[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
     $("#view").innerHTML = views[v]();
-    document.querySelectorAll("#tabs a").forEach((a) => a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    document.querySelectorAll("#nav a").forEach((a) => a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   }
-  window.addEventListener("hashchange", route); route();
+  addEventListener("hashchange", route); route();
 
   const tip = $("#tip");
   document.addEventListener("mousemove", (ev) => {
     const t = ev.target.closest("[data-tip]");
     if (!t) return (tip.hidden = true);
     tip.textContent = t.dataset.tip; tip.hidden = false;
-    tip.style.left = Math.min(ev.clientX + 14, innerWidth - 270) + "px"; tip.style.top = ev.clientY + 14 + "px";
+    tip.style.left = Math.min(ev.clientX + 12, innerWidth - 220) + "px"; tip.style.top = ev.clientY + 12 + "px";
   });
 })();
