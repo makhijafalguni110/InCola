@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { isSupabaseConfigured } from "@/lib/config";
 import { AccountMenu } from "./AccountMenu";
+import { AppNav, BottomTabs } from "./AppNav";
 import { Button } from "./Button";
 import { HelpButton } from "./HelpButton";
 import { Icon } from "./Icon";
@@ -44,6 +45,7 @@ export function Header(props: Props) {
           <Link href="/" className="flex min-h-12 items-center font-display text-xl font-bold">NestIt</Link>
           <DemoPill />
         </div>
+        {!marketing && <AppNav />}
         <nav aria-label="Main" className="flex items-center gap-1 sm:gap-5">
           {marketing ? (
             <>
@@ -58,6 +60,7 @@ export function Header(props: Props) {
           )}
         </nav>
       </div>
+      {!marketing && <BottomTabs />}
     </header>
   );
 }

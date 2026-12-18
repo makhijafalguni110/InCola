@@ -103,6 +103,7 @@ export function ProfileView() {
           {chips.length ? (
             <>
               <div className="mt-3 flex flex-wrap gap-2">{chips.map((c) => <Chip key={c} label={c} />)}</div>
+              <div className="mt-4 flex flex-wrap gap-3"><Button href="/people">See people</Button><Button href="/flats" variant="secondary">See flats</Button></div>
               <Link href="/onboarding?step=3" className="mt-3 flex min-h-12 items-center text-sm font-semibold text-accent underline underline-offset-4">Retake the 12 questions</Link>
             </>
           ) : (

@@ -337,9 +337,11 @@ export function Onboarding() {
                     <Button variant="secondary" className="mt-2" onClick={() => void finishAnswersWith(d.answers)}>Retry</Button>
                   </div>
                 )}
-                <p className="mt-4 text-sm text-ink-2">Matching with flats and people is coming soon. We&apos;ll use these answers when it does.</p>
+                <p className="mt-4 text-sm text-ink-2">We use these answers to show flats and people that fit, with reasons.</p>
                 <div className="mt-6 flex flex-wrap items-center gap-4">
-                  <Button href="/profile" size="lg" disabled={!answersSaved && !!saveError}>See my profile</Button>
+                  <Button href="/people" size="lg" disabled={!answersSaved && !!saveError}>See people</Button>
+                  <Button href="/flats" size="lg" variant="secondary" disabled={!answersSaved && !!saveError}>See flats</Button>
+                  <Link href="/profile" className="flex min-h-12 items-center font-semibold underline underline-offset-4">See my profile</Link>
                   <button type="button" onClick={() => patch({ screen: "questions", qIndex: 0 })} className="min-h-12 font-semibold underline underline-offset-4">Edit answers</button>
                 </div>
               </section>

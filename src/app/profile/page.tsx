@@ -8,7 +8,7 @@ export default function ProfilePage() {
   return (
     <>
       <Header variant="app" />
-      <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-2xl px-4 pb-28 pt-8 sm:px-6 lg:pb-8">
         <ProfileView />
       </main>
     </>
