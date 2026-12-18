@@ -68,7 +68,7 @@
       });
       return head("Activity log", "Click a row for the reasoning") +
         `<div class="filters"><select id="fA" aria-label="Agent"><option value="">All agents</option>${M.agents.map((a) => `<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select>
-        <select id="fT" aria-label="Type"><option value="">All types</option>${["decision", "action", "milestone", "issue"].map((x) => `<option>${x}</option>`).join("")}</select>
+        <select id="fT" aria-label="Type"><option value="">All types</option>${["decision", "action", "milestone", "issue", "review"].map((x) => `<option>${x}</option>`).join("")}</select>
         <input id="fQ" type="search" placeholder="Search…" aria-label="Search"></div><div class="box" id="list"></div>`;
     },
     decisions() { return head("Decisions", "Each judged through the business and psychology lens") + `<div class="box">${rows(of("decision"))}</div>`; },
