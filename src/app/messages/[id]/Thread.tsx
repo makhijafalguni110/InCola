@@ -1,15 +1,16 @@
 "use client";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/Button";
 import { ErrorBlock, Gate, Skeletons } from "@/components/Gate";
 import { Icon } from "@/components/Icon";
+import { BlockSheet } from "@/components/BlockSheet";
 import { ReportSheet } from "@/components/ReportSheet";
 import { Sheet } from "@/components/Sheet";
 import { SUPPORT } from "@/content/site";
-import { ContactMaskedError, getRevealState, listConversations, listMessages, requestContactReveal, sendMessage, subscribeMessages } from "@/lib/data";
+import { BlockedError, ContactMaskedError, getRevealState, listConversations, listMessages, requestContactReveal, sendMessage, subscribeMessages } from "@/lib/data";
 import type { Conversation, Message, RevealState } from "@/lib/types";
 
 interface Pending { tempId: string; body: string; status: "sending" | "failed" }
@@ -66,6 +67,7 @@ function SafetyTips({ onClose }: { onClose: () => void }) {
 
 function Chat({ userId }: { userId: string }) {
   const { id } = useParams<{ id: string }>();
+  const router = useRouter();
   const [conv, setConv] = useState<Conversation | null | undefined>(undefined);
   const [msgs, setMsgs] = useState<Message[]>([]);
   const [pending, setPending] = useState<Pending[]>([]);
@@ -76,6 +78,7 @@ function Chat({ userId }: { userId: string }) {
   const [tips, setTips] = useState(false);
   const [shareSheet, setShareSheet] = useState(false);
   const [report, setReport] = useState(false);
+  const [block, setBlock] = useState(false);
   const [menu, setMenu] = useState(false);
   const [offline, setOffline] = useState(false);
   const [shareBusy, setShareBusy] = useState(false);
@@ -109,6 +112,7 @@ function Chat({ userId }: { userId: string }) {
     } catch (e) {
       setPending((c) => c.filter((p) => p.tempId !== tempId));
       if (e instanceof ContactMaskedError) { setText(body); setMaskedErr("Looks like there's a phone number or email in this message. For your safety, numbers stay hidden until you both tap Share. Remove it to send."); }
+      else if (e instanceof BlockedError) { setMaskedErr(e.message); }
       else setPending((c) => [...c, { tempId, body, status: "failed" }]);
     }
   }
@@ -138,6 +142,7 @@ function Chat({ userId }: { userId: string }) {
           <button type="button" onClick={() => setMenu((m) => !m)} aria-label="More options" aria-expanded={menu} className="grid h-12 w-12 place-items-center"><Icon name="more" /></button>
           {menu && <div role="menu" className="absolute right-0 top-full z-20 w-44 rounded-md border border-line bg-white py-1 shadow-sheet">
             <button role="menuitem" type="button" className="flex min-h-12 w-full items-center px-4 text-left hover:bg-paper" onClick={() => { setMenu(false); setReport(true); }}>Report</button>
+            <button role="menuitem" type="button" className="flex min-h-12 w-full items-center px-4 text-left hover:bg-paper" onClick={() => { setMenu(false); setBlock(true); }}>Block</button>
             <button role="menuitem" type="button" className="flex min-h-12 w-full items-center px-4 text-left hover:bg-paper" onClick={() => { setMenu(false); localStorage.removeItem(tipsKey); setTips(true); }}>Safety tips</button>
           </div>}
         </div>
@@ -165,6 +170,7 @@ function Chat({ userId }: { userId: string }) {
         footer={<div className="flex flex-col gap-2"><Button loading={shareBusy} onClick={share}>Share my number</Button><Button variant="secondary" onClick={() => setShareSheet(false)}>Not now</Button></div>}>
         <p>They&apos;ll only see it once you&apos;ve both agreed.</p>
       </Sheet>
+      <BlockSheet open={block} onClose={() => setBlock(false)} targetId={conv.other_id} name={first} onBlocked={() => router.push("/messages")} />
       <ReportSheet open={report} onClose={() => setReport(false)} type="profile" targetId={conv.other_id} title="Report this person"
         reasons={["Asked for money or token", "Seems to be a broker", "Rude or unsafe behaviour", "Other"]} />
     </div>

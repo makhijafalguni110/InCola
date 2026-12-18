@@ -1,10 +1,11 @@
 import { DEMO_PEOPLE } from "@/content/demo-seed";
 import { demoGet, demoSet } from "@/lib/demo-store";
-import { ContactMaskedError, containsContact } from "@/lib/contact-guard";
+import { BlockedError, ContactMaskedError, containsContact } from "@/lib/contact-guard";
 import type { Conversation, Message, RevealState } from "@/lib/types";
+import { demoBlockedIds } from "./blocks";
 import { db, isDemo, newId, requireUser } from "./shared";
 
-export { ContactMaskedError } from "@/lib/contact-guard";
+export { BlockedError, ContactMaskedError } from "@/lib/contact-guard";
 
 // ---------- demo-mode state (localStorage) ----------
 interface DemoConv { id: string; a: string; b: string; listing_id: string | null; created_at: string; other_name: string; replied: boolean }
@@ -34,6 +35,7 @@ function maybeAutoReply(cid: string) {
 export async function startConversation(otherId: string, listingId?: string): Promise<string> {
   const user = await requireUser();
   if (isDemo()) {
+    if (demoBlockedIds().includes(otherId)) throw new Error("Unblock this person first");
     const existing = demoConvs().find((c) => c.b === otherId);
     if (existing) return existing.id;
     const person = DEMO_PEOPLE.find((p) => p.id === otherId);
@@ -50,7 +52,8 @@ export async function startConversation(otherId: string, listingId?: string): Pr
 export async function listConversations(): Promise<Conversation[]> {
   await requireUser();
   if (isDemo()) {
-    return demoConvs().map((c) => {
+    const blocked = demoBlockedIds();
+    return demoConvs().filter((c) => !blocked.includes(c.b)).map((c) => {
       maybeAutoReply(c.id);
       const msgs = demoMsgs(c.id);
       return { id: c.id, a: c.a, b: c.b, listing_id: c.listing_id, created_at: c.created_at,
@@ -88,6 +91,7 @@ export async function sendMessage(cid: string, body: string): Promise<Message> {
   const { data, error } = await db().from("messages").insert({ conversation_id: cid, sender_id: user.id, body: text }).select().single();
   if (error) {
     if (error.message?.includes("CONTACT_MASKED")) throw new ContactMaskedError();
+    if (error.message?.includes("BLOCKED")) throw new BlockedError();
     throw error;
   }
   return data as Message;

@@ -3,6 +3,7 @@ import { compatibility, listingFit, passesHardFilters, type Fit, type Reason } f
 import type { Candidate, Listing } from "@/lib/types";
 import { getMyAnswers, getMyProfile } from "./profile";
 import { listListings } from "./listings";
+import { demoBlockedIds } from "./blocks";
 import { db, isDemo } from "./shared";
 
 export interface MatchResult extends Candidate { score: number; reasons: Reason[]; compared: number }
@@ -13,7 +14,7 @@ export async function listMatches(): Promise<MatchResult[]> {
   const [profile, answers] = await Promise.all([getMyProfile(), getMyAnswers()]);
   if (!profile || !answers) return [];
   let candidates: Candidate[];
-  if (isDemo()) candidates = DEMO_PEOPLE;
+  if (isDemo()) candidates = DEMO_PEOPLE.filter((c) => !demoBlockedIds().includes(c.id));
   else {
     const { data, error } = await db().rpc("match_candidates");
     if (error) throw error;

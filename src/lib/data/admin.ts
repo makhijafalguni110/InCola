@@ -3,6 +3,7 @@ import type { Listing, ListingInput, Report, VisitRequest } from "@/lib/types";
 import { demoAllListings } from "./listings";
 import { db, isDemo, newId, requireUser } from "./shared";
 import { getCurrentUser } from "@/lib/auth";
+import { CHECK_GROUPS } from "@/content/checklist";
 
 /** Demo user is always an admin. In Supabase mode this reads profiles.is_admin (set by SQL, never by the app). */
 export async function isAdmin(): Promise<boolean> {
@@ -69,6 +70,8 @@ export async function adminVerifyListing(id: string, checklist: Record<string, b
     checklist, status: "live" as const, confirmed_available_at: now.toISOString(),
   };
   if (!patch.verified_by) throw new Error("Enter the name of the person who visited");
+  const missing = CHECK_GROUPS.flatMap((g) => g.items).filter((i) => !checklist[i.key]);
+  if (missing.length) throw new Error(`Tick all checklist items first (${missing.length} left)`);
   if (isDemo()) {
     const all = demoAllListings();
     const cur = all.find((x) => x.id === id);

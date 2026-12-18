@@ -14,6 +14,8 @@ const compile = (src, name, fix = (s) => s) => {
 };
 compile("src/content/questions.ts", "questions.mjs");
 compile("src/lib/matching.ts", "matching.mjs", (s) => s.replace("../content/questions", "./questions.mjs"));
+compile("src/lib/contact-guard.ts", "contact-guard.mjs");
+const { containsContact } = await import(pathToFileURL(join(out, "contact-guard.mjs")).href);
 const { compatibility, passesHardFilters, listingFit } = await import(pathToFileURL(join(out, "matching.mjs")).href);
 
 let n = 0;
@@ -89,5 +91,13 @@ t("listing fit: women-only home scores 0 for a man", () => {
 });
 t("listing fit: late availability is penalised", () => {
   assert.ok(listingFit(Q, { ...L, available_from: "2027-04-01" }).score < listingFit(Q, L).score);
+});
+t("contact guard: catches obfuscated phones and emails", () => {
+  for (const x of ["call 9876543210", "9 8 7 6 5 4 3 2 1 0", "+91-98765 43210", "98765.43210", "(98765) 43210", "098765-43210", "nine eight seven six five four three two one zero", "९८७६५४३२१०", "name at gmail dot com", "name(at)gmail.com", "a@b.com"])
+    assert.equal(containsContact(x), true, x);
+});
+t("contact guard: ordinary chat is not blocked", () => {
+  for (const x of ["Rent is 15,000 and deposit 2 months", "Budget 12000-18000 near sector 56", "Moving 15-08-2026, 2BHK", "I wake at 7 and sleep at 11"])
+    assert.equal(containsContact(x), false, x);
 });
 console.log(`\n${n} checks passed`);

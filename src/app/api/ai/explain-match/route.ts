@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireUserResponse } from "@/lib/ai/admin-guard";
 import { callGemini, sanitizeForAI } from "@/lib/ai/gemini";
 import { WEIGHTS } from "@/lib/matching";
 
@@ -8,6 +9,8 @@ export const dynamic = "force-dynamic";
 const KINDS = ["same", "close", "differ"];
 
 export async function POST(req: Request) {
+  const denied = await requireUserResponse();
+  if (denied) return denied;
   const body = (await req.json().catch(() => null)) as { comparisons?: { dimension?: string; kind?: string; text?: string }[] } | null;
   const items = (body?.comparisons ?? []).slice(0, 12).filter((c) => c.dimension && c.dimension in WEIGHTS && c.kind && KINDS.includes(c.kind));
   if (!items.length) return NextResponse.json({ error: "comparisons required" }, { status: 400 });

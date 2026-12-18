@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/Button";
 import { ErrorBlock, Gate, Skeletons } from "@/components/Gate";
 import { Icon } from "@/components/Icon";
+import { BlockSheet } from "@/components/BlockSheet";
 import { ReportSheet } from "@/components/ReportSheet";
 import { HeartButton, ReasonList, SampleTag, ScoreRing, budgetText, occLabel } from "@/components/cards";
 import { useShortlist } from "@/components/useShortlist";
@@ -24,6 +25,7 @@ function Detail() {
   const [error, setError] = useState(false);
   const [ai, setAi] = useState("");
   const [report, setReport] = useState(false);
+  const [block, setBlock] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const load = () => { setError(false); listMatches().then((all) => setP(all.find((x) => x.id === id) ?? null)).catch(() => setError(true)); };
@@ -72,7 +74,9 @@ function Detail() {
         <Button size="lg" loading={busy} onClick={message}>Message {p.first_name}</Button>
         <HeartButton on={saved} onToggle={() => sl.toggle("profile", p.id)} label={saved ? "Remove from shortlist" : "Shortlist"} />
         <button type="button" onClick={() => setReport(true)} className="min-h-12 text-sm font-semibold underline underline-offset-4">Report</button>
+        <button type="button" onClick={() => setBlock(true)} className="min-h-12 text-sm font-semibold underline underline-offset-4">Block</button>
       </div>
+      <BlockSheet open={block} onClose={() => setBlock(false)} targetId={p.id} name={p.first_name} onBlocked={() => router.push("/people")} />
       <ReportSheet open={report} onClose={() => setReport(false)} type="profile" targetId={p.id} title="Report this person"
         reasons={["Fake or misleading profile", "Asked for money", "Rude or unsafe behaviour", "Other"]} />
     </div>

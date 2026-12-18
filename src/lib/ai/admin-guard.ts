@@ -13,3 +13,11 @@ export async function requireAdminResponse(): Promise<NextResponse | null> {
   if (data?.is_admin !== true) return NextResponse.json({ error: "Founders only" }, { status: 403 });
   return null;
 }
+
+/** null = allowed. Supabase mode needs a signed-in user so the free Gemini quota can't be drained anonymously. */
+export async function requireUserResponse(): Promise<NextResponse | null> {
+  if (!isSupabaseConfigured()) return null;
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getUser();
+  return auth.user ? null : NextResponse.json({ error: "Sign in required" }, { status: 401 });
+}
