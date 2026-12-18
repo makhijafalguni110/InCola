@@ -16,7 +16,7 @@
 
   const pages = [
     ["overview", "Overview", ""], ["log", "Activity log", events.length], ["decisions", "Decisions", of("decision").length],
-    ["agents", "Agents", M.agents.length], ["code", "Code", commits], ["phases", "Phases", M.phases.length],
+    ["agents", "Agents", M.agents.length], ["code", "Code", commits], ["phases", "Phases", M.phases.length], ["quality", "Quality", (M.checks || []).length],
   ];
   $("#nav").innerHTML = pages.map(([id, label, n]) => `<a href="#${id}">${label}<span>${n}</span></a>`).join("");
   $("#foot").innerHTML = `Log updated<br><span class="mono">${fmt(M.project.updated)} IST</span>`;
@@ -83,6 +83,16 @@
       if (!commits) return head("Code") + `<div class="box empty">No commits yet. Run <code>node scripts/collect-git.mjs ../NestIt .</code></div>`;
       return head("Code", sub) + G.repos.map((r) => `<h2>${esc(r.name)} <span class="muted">· ${r.commits.length} commits</span></h2><div class="box"><table><thead><tr><th>Commit</th><th>Time (IST)</th><th>Message</th><th>Files</th><th>Lines</th></tr></thead><tbody>${r.commits.map((c) =>
         `<tr><td class="mono">${esc(c.hash)}</td><td class="mono muted">${fmt(c.date)}</td><td>${esc(c.subject)}</td><td class="mono">${c.files.length}</td><td class="mono"><span style="color:var(--green)">+${c.insertions}</span> <span style="color:var(--accent)">−${c.deletions}</span></td></tr>`).join("")}</tbody></table></div>`).join("");
+    },
+
+    quality() {
+      const c = [...(M.checks || [])].sort((a, b) => (b.ts > a.ts ? 1 : -1));
+      if (!c.length) return head("Quality") + `<div class="box empty">No checks recorded yet.</div>`;
+      const pass = c.filter((x) => x.result === "pass").length;
+      return head("Quality", "Real results of builds, tests and reviews") +
+        `<div class="box kpis"><div><b>${c.length}</b><span>Checks run</span></div><div><b>${pass}</b><span>Passed</span></div><div><b>${c.length - pass}</b><span>Failed / open</span></div><div><b>${esc(c[0].ts.slice(0, 10))}</b><span>Last run</span></div></div>
+        <h2>All checks</h2><div class="box"><table><thead><tr><th>Time (IST)</th><th>Check</th><th>Result</th><th>Detail</th></tr></thead><tbody>${c.map((x) =>
+        `<tr><td class="mono muted">${fmt(x.ts)}</td><td>${esc(x.name)}</td><td><span class="type ${x.result === "pass" ? "milestone" : "issue"}">${esc(x.result)}</span></td><td class="muted">${esc(x.detail || "")}</td></tr>`).join("")}</tbody></table></div>`;
     },
     phases() {
       return head("Phases") + `<div class="box">${phaseTable(M.phases)}</div>` + M.phases.filter((p) => p.deliverables.length).map((p) =>
