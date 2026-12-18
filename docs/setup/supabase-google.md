@@ -11,6 +11,7 @@ Time: about 30 minutes. Cost: free. Until you do this, NestIt runs in **demo mod
 4. In the left menu click **SQL Editor** -> **New query**.
 5. Open the file `supabase/migrations/0001_init.sql` from this repo, copy everything, paste it into the editor, and click **Run**. You should see "Success. No rows returned".
 6. Click **Table Editor**: you should now see `profiles` and `lifestyle_answers`.
+6b. **Run migration 0002 too** (listings, shortlists, visit requests, reports, matching, chat): SQL Editor -> **New query**, paste all of `supabase/migrations/0002_listings_matching_chat.sql`, **Run**. Run it once only, after 0001. You should now also see `listings`, `shortlists`, `visit_requests`, `reports`, `conversations`, `messages`, `contact_reveals`.
 
 ## C. Create the Google sign-in key
 7. Go to https://console.cloud.google.com and sign in. Create a new project (top bar -> New Project -> name it `NestIt`).
@@ -34,7 +35,19 @@ Time: about 30 minutes. Cost: free. Until you do this, NestIt runs in **demo mod
     ```
 18. Restart the app (`npm run dev`). Sign in with Google; your first sign-in should take you to onboarding.
 
+## F. Make a founder an admin
+Admins can add/verify listings and see visit requests and reports. Sign in once with Google first (so your profile exists), then in the Supabase **SQL Editor** run (replace the email):
+```sql
+update public.profiles set is_admin = true
+where id = (select id from auth.users where email = 'founder@example.com');
+```
+The app can never grant admin; only this SQL (run in the dashboard) can.
+
+## G. Optional: AI features
+Get a free Gemini key at https://aistudio.google.com/apikey and add `GEMINI_API_KEY=...` to `.env.local` (and to Cloudflare later). Without it, AI features use plain rules and templates.
+
 ## Notes
 - **Consent (DPDP Act 2023):** every profile stores `consent_at`, the moment the user agreed to how we use their data. The sign-up form must not save a profile without it; the database refuses a profile with no consent time.
 - **Phone verification is a demo for now** (code `123456`). Real SMS in India needs DLT registration before launch.
-- Every table has Row Level Security: users can only read and edit their own rows.
+- Every table has Row Level Security. Profiles stay owner-only; other people's details reach matching only through `match_candidates()` (first name, no phone). Phone numbers are readable only via `revealed_contact()` after both people click Share contact.
+- Chat messages containing a phone number or email are rejected by the database until both people have shared contact.
