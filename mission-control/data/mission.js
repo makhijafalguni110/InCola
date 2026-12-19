@@ -9,7 +9,7 @@ window.MISSION = {
     name: "Incola",
     tagline: "Right place. Right people.",
     github: "makhijafalguni110",
-    updated: "2026-12-18T07:05:45Z",
+    updated: "2026-12-19T09:51:37Z",
   },
 
   phases: [
@@ -302,8 +302,17 @@ window.MISSION = {
       alternatives: ["Client-only hide","Silently drop messages"], decidedBy: "qa-security", confidence: "high", evidence: "supabase/migrations/0003_qa_fixes.sql" },
     { id: "E062", ts: "2026-12-18T07:05:45Z", phase: "P3", agent: "supervisor", type: "action", title: "Mission Control: added Quality page with real check results", files: ["app.js","data/mission.js"] },
 
+    { id: "E063", ts: "2026-12-19T09:51:37Z", phase: "P3", agent: "founder", type: "decision",
+      title: "Startup name: Incola (repo makhijafalguni110/Incola); NestIt renamed everywhere",
+      business: "Short, unusual, likely easier to own as a brand than a common word. Still to check: domain, trademark, app stores, Instagram.",
+      psychology: "Latin for 'resident/inhabitant' — fits 'right place, right people'. Risk: people may not know how to say or spell it on first hearing; test with the phone test.",
+      alternatives: ["NestIt — working name"], decidedBy: "founder", confidence: "medium", evidence: "Founder chat" },
+    { id: "E064", ts: "2026-12-19T09:51:37Z", phase: "P3", agent: "supervisor", type: "action",
+      title: "Mission Control merged into the Incola repo (mission-control/), history kept; code pushed to GitHub",
+      files: ["mission-control/*", "CLAUDE.md", "README.md"] },
+
     { id: "E017", ts: "2026-12-08T14:00:00Z", phase: "P0", agent: "supervisor", type: "issue", status: "open", owner: "founder",
-      title: "No access to github.com/makhijafalguni110 from this session",
+      title: "No access to github.com/makhijafalguni110 from this session", status: "resolved",
       detail: "Update 2026-12-10: session now signed in as makhijafalguni110, but both repos still return not-found. Install the Claude GitHub App on makhijafalguni110, create empty repos 'NestIt' and 'NestIt-mission-control', then tell the Supervisor. Nothing was pushed to any other account." },
 
     { id: "E018", ts: "2026-12-08", phase: "Pre", agent: "supervisor", type: "issue", status: "open", owner: "founder",
