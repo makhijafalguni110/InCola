@@ -9,7 +9,7 @@ window.MISSION = {
     name: "Incola",
     tagline: "Right place. Right people.",
     github: "makhijafalguni110",
-    updated: "2026-12-19T09:51:37Z",
+    updated: "2026-12-19T13:49:37Z",
   },
 
   phases: [
@@ -310,6 +310,11 @@ window.MISSION = {
     { id: "E064", ts: "2026-12-19T09:51:37Z", phase: "P3", agent: "supervisor", type: "action",
       title: "Mission Control merged into the Incola repo (mission-control/), history kept; code pushed to GitHub",
       files: ["mission-control/*", "CLAUDE.md", "README.md"] },
+
+    { id: "E065", ts: "2026-12-19T13:49:37Z", phase: "P3", agent: "founder", type: "decision",
+      title: "No AI attribution in commits; all history rewritten to founder's personal identity",
+      business: "Founder owns the code; a personal (not work) email avoids linking the startup's code to the employer.",
+      psychology: "—", alternatives: ["Keep mixed history"], decidedBy: "founder", confidence: "high", evidence: "Founder chat; .claude/settings.json; CLAUDE.md §7" },
 
     { id: "E017", ts: "2026-12-08T14:00:00Z", phase: "P0", agent: "supervisor", type: "issue", status: "open", owner: "founder",
       title: "No access to github.com/makhijafalguni110 from this session", status: "resolved",
