@@ -74,6 +74,7 @@ CONFIDENCE: high | medium | low
 ## 7. Working rules
 
 - GitHub: **only** `makhijafalguni110/Incola`. Never use any other account.
+- Commits and PRs: no AI attribution — no "Co-Authored-By: Claude", no session links, no "Generated with Claude Code".
 - Save tokens: small targeted edits, no rewriting whole files, no repeated screenshots,
   sub-agents only for independent parallel work.
 - Log only what really happened. Unknown = "not measured yet", never an estimate dressed
