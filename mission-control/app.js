@@ -80,7 +80,7 @@
     },
     code() {
       const sub = commits ? `From git history · generated ${fmt(G.generatedAt)} IST` : "";
-      if (!commits) return head("Code") + `<div class="box empty">No commits yet. Run <code>node scripts/collect-git.mjs ../NestIt .</code></div>`;
+      if (!commits) return head("Code") + `<div class="box empty">No commits yet. Run <code>node scripts/collect-git.mjs ../Incola .</code></div>`;
       return head("Code", sub) + G.repos.map((r) => `<h2>${esc(r.name)} <span class="muted">· ${r.commits.length} commits</span></h2><div class="box"><table><thead><tr><th>Commit</th><th>Time (IST)</th><th>Message</th><th>Files</th><th>Lines</th></tr></thead><tbody>${r.commits.map((c) =>
         `<tr><td class="mono">${esc(c.hash)}</td><td class="mono muted">${fmt(c.date)}</td><td>${esc(c.subject)}</td><td class="mono">${c.files.length}</td><td class="mono"><span style="color:var(--green)">+${c.insertions}</span> <span style="color:var(--accent)">−${c.deletions}</span></td></tr>`).join("")}</tbody></table></div>`).join("");
     },

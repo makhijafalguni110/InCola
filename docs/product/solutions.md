@@ -1,4 +1,4 @@
-# NestIt — Problems → Solutions (v1)
+# Incola — Problems → Solutions (v1)
 
 Owner: product-strategist · Date: 2026-12-10 · Status: proposal for founder review
 Inputs: founder field research (9 problems), OYO verification notes, CLAUDE.md.
@@ -8,11 +8,11 @@ Rule: every number below is either cited or marked **(judgement)**. "Not measure
 
 ## 1. Positioning
 
-For students and young professionals moving to or within Gurugram, **NestIt is the only place where every flat and room has been physically visited by us before it goes live** — photos we took ourselves, rooms we measured, papers we checked, and the full monthly cost written out before you ever talk to anyone. Big portals (NoBroker, Housing, MagicBricks, 99acres) cover all of India and rely mostly on self-posted listings and remote checks, so fake photos, broker-posted "owner" ads and hidden charges slip through — their own review pages carry a steady stream of such complaints ([NoBroker complaint](https://www.consumercomplaints.in/nobroker-fraud-listings-money-scam-c3298644), [Housing complaint](https://www.consumercomplaints.in/housing-com-fake-owner-and-brokers-listed-c3274765)); WhatsApp/Facebook groups are free but unverified, unsearchable and full of brokers. NestIt trades breadth for certainty: **one city, fewer listings, every one real, ₹0 brokerage, and a human who answers.** (Complaint volume is anecdotal, not a measured rate.)
+For students and young professionals moving to or within Gurugram, **Incola is the only place where every flat and room has been physically visited by us before it goes live** — photos we took ourselves, rooms we measured, papers we checked, and the full monthly cost written out before you ever talk to anyone. Big portals (NoBroker, Housing, MagicBricks, 99acres) cover all of India and rely mostly on self-posted listings and remote checks, so fake photos, broker-posted "owner" ads and hidden charges slip through — their own review pages carry a steady stream of such complaints ([NoBroker complaint](https://www.consumercomplaints.in/nobroker-fraud-listings-money-scam-c3298644), [Housing complaint](https://www.consumercomplaints.in/housing-com-fake-owner-and-brokers-listed-c3274765)); WhatsApp/Facebook groups are free but unverified, unsearchable and full of brokers. Incola trades breadth for certainty: **one city, fewer listings, every one real, ₹0 brokerage, and a human who answers.** (Complaint volume is anecdotal, not a measured rate.)
 
 ---
 
-## 2. "NestIt Verified" — OYO's model adapted for rentals
+## 2. "Incola Verified" — OYO's model adapted for rentals
 
 ### 2.1 What we check
 
@@ -21,7 +21,7 @@ For students and young professionals moving to or within Gurugram, **NestIt is t
 | **Owner identity** | Owner shows **masked Aadhaar** (only last 4 digits visible, per [UIDAI](https://www.uidai.gov.in/283-faqs/aadhaar-online-services/e-aadhaar/1887-what-is-masked-aadhaar.html)) or PAN/DL in person; we match face + name. | Name, doc type, "verified by X on date". **Never the Aadhaar number or a copy of the Aadhaar.** | DigiLocker / Aadhaar offline (QR / paperless e-KYC) via a provider that is a registered OVSE ([UIDAI OVSE FAQ](https://uidai.gov.in/images/FAQ_OVSE.pdf)). |
 | **Right to rent** | Owner: sale deed / allotment letter / latest MCG property-tax receipt **and** an electricity bill in the same name. Spare-room tenant: their registered rent agreement + written owner permission to sublet (WhatsApp/ signed note). | Doc type, name match yes/no, date seen. We **look, don't keep**, unless owner consents to a redacted copy. | Property-tax / registry lookups where public; owner uploads with auto-redaction. |
 | **On-site inspection** (checklist) | 25-point checklist on phone (Google Form): locks on main door + bedroom, water pressure/geyser, power backup, fire extinguisher/exits (if society), lift, furniture list as-is, damp/seepage, mobile signal, distance to metro/Rapid Metro measured on Maps. | Checklist answers, inspector name, date. | Same checklist, done by trained part-time verifiers paid per visit. |
-| **Photos** | **Only NestIt-taken photos** on a free GPS-camera app (date + geo stamp burned in). Owner photos never used as main images. | Photos with EXIF + stamp. | Owner self-onboarding with in-app camera only (no gallery upload) + AI screening for reused/AI-generated images. |
+| **Photos** | **Only Incola-taken photos** on a free GPS-camera app (date + geo stamp burned in). Owner photos never used as main images. | Photos with EXIF + stamp. | Owner self-onboarding with in-app camera only (no gallery upload) + AI screening for reused/AI-generated images. |
 | **Room sizes** | Laser tape (≈₹1,000–1,500 one-time, judgement) or tape measure; each bedroom L×W in feet, carpet-area estimate. | Size per room; ₹/sq ft computed. | Same, by verifiers. |
 | **Bank account** | Not needed now (no money flows to owners). | — | Penny-drop validation when we pay out (e.g. for services). |
 
@@ -32,7 +32,7 @@ For students and young professionals moving to or within Gurugram, **NestIt is t
 - **Who:** both founders. One does visits, the other back-office (calls, publishing) on alternating days. (judgement)
 - **Per listing:** ~15 min phone pre-screen (asks the 10 cost-card fields + "are you the owner?") → ~45 min on site → ~20 min publishing. Plus travel. (judgement, not measured yet)
 - **Throughput:** clustering visits by sector, one person can do ~4 visits on a field day. With 2–3 field days per week across both founders: **~10–15 verified listings/week** realistic while also building the product. (judgement; measure actual in week 1 and update)
-- **Badge shown:** "NestIt Verified · visited 12 Dec 2026 · by Aman" — date and human name, not just a tick.
+- **Badge shown:** "Incola Verified · visited 12 Dec 2026 · by Aman" — date and human name, not just a tick.
 
 ### 2.3 Expiry, re-verification, fakes
 
@@ -48,9 +48,9 @@ For students and young professionals moving to or within Gurugram, **NestIt is t
 
 ## 3. The 9 problems
 
-| # | Problem | Root cause | NestIt solution | MVP (now) | Later | Business lens | Psychology lens |
+| # | Problem | Root cause | Incola solution | MVP (now) | Later | Business lens | Psychology lens |
 |---|---|---|---|---|---|---|---|
-| 1 | Fake / AI photos, ad ≠ flat, no papers | Portals let anyone upload anything; no one visits | NestIt Verified (§2) | Manual visits, our own geo-stamped photos, doc sighting | Verifier network, AI photo screening, in-app camera only | Verification is the moat big portals can't cheaply copy at depth in one city | Seeing a named human + date ("visited 12 Dec by Aman") is more believable than a generic tick; reduces fear of being cheated (loss aversion) |
+| 1 | Fake / AI photos, ad ≠ flat, no papers | Portals let anyone upload anything; no one visits | Incola Verified (§2) | Manual visits, our own geo-stamped photos, doc sighting | Verifier network, AI photo screening, in-app camera only | Verification is the moat big portals can't cheaply copy at depth in one city | Seeing a named human + date ("visited 12 Dec by Aman") is more believable than a generic tick; reduces fear of being cheated (loss aversion) |
 | 2 | No single place with all suitable options | Supply scattered across portals, groups, brokers | One Gurugram-only site for flats **and** rooms **and** flatmates, with filters that matter to this segment (budget all-in, metro distance, gender preference, food) | Few-but-real listings; honest count ("14 verified rooms in Sector 45") | Saved searches + alerts | Can't win on breadth early; win on **liquidity in 3–5 sectors** first (cold-start) | Fewer, trusted options lower choice overload; honest "we have 14" beats 4,000 doubtful ones |
 | 3 | Maintenance, deposit, electricity rules unclear | Fields optional on portals; brokers benefit from vagueness | Mandatory Total Cost of Living card (§4) | Card required to publish; collected on pre-screen call | "Compare 3 flats by monthly total" view | Unique, cheap to build, directly answers a researched pain | Hidden costs found late feel like a loss; showing the all-in number up front removes surprise |
 | 4 | Brokers push what pays them most | Broker incentive = commission, not fit | No brokers; ranking by fit to seeker's stated needs + **explainable** match ("within your ₹18k all-in, 8 min to metro") | Simple sort: all-in cost, distance, verified date. **No paid boosts.** | Scenario-based flatmate matching | Never take paid ranking — it recreates the broker problem and kills trust | Explanations make the system feel on the user's side; hidden ranking feels manipulative |
@@ -96,10 +96,10 @@ No listing can be published with any field empty. "Not applicable" and "Included
 
 | Priority | Feature | Reason |
 |---|---|---|
-| Must | Verified listing pages with NestIt photos, measured rooms, badge with date + name | Core promise (#1, #5) |
+| Must | Verified listing pages with Incola photos, measured rooms, badge with date + name | Core promise (#1, #5) |
 | Must | Mandatory cost card | #3 and the "₹0 brokerage" story |
 | Must | Search/filter: all-in budget, sector, room vs. flat, gender preference, metro distance | #2 |
-| Must | Contact masked until both agree; visit request via NestIt | Trust principle; controls #7 |
+| Must | Contact masked until both agree; visit request via Incola | Trust principle; controls #7 |
 | Must | Support widget: WhatsApp/call/email + shown response time | #8 |
 | Must | Report listing ("not as shown" / "asked for token" / "is a broker") | Feeds §2.3 enforcement |
 | Must | Owner onboarding = phone call + visit (no self-serve form needed) | Older owners; we fill data for them |
@@ -130,7 +130,7 @@ No listing can be published with any field empty. "Not applicable" and "Included
 ## 7. Decision Records
 
 ```
-DECISION: Physically verify every listing before it goes live (NestIt Verified); no unverified listings at launch.
+DECISION: Physically verify every listing before it goes live (Incola Verified); no unverified listings at launch.
 AGENT: product-strategist
 BUSINESS LENS: Verification is the one thing national portals can't match at depth in a single city; it directly kills #1, #9 and broker infiltration. Costs supply speed — accepted.
 PSYCHOLOGY LENS: Fear of being cheated is the dominant emotion in the research; a dated, named visit is concrete proof and lowers perceived risk, especially for women and first-time movers.
@@ -193,7 +193,7 @@ EVIDENCE: https://housing.com/news/what-are-the-brokerage-charges-for-renting-a-
 CONFIDENCE: medium
 ```
 ```
-DECISION: No token money before a visit, enforced by owner pledge + ban; NestIt does not handle money yet.
+DECISION: No token money before a visit, enforced by owner pledge + ban; Incola does not handle money yet.
 AGENT: product-strategist
 BUSINESS LENS: Handling deposits needs payments partner and legal review; a rule + enforcement is free and solves most of #7.
 PSYCHOLOGY LENS: Naming the pressure tactic and giving a clear rule restores the seeker's sense of control.

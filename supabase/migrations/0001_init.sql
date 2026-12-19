@@ -1,4 +1,4 @@
--- NestIt Build 1: profiles + lifestyle answers. RLS on; owner-only access.
+-- Incola Build 1: profiles + lifestyle answers. RLS on; owner-only access.
 -- consent_at records DPDP Act 2023 consent (set when the user ticks the consent box).
 
 create table public.profiles (

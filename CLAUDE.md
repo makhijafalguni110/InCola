@@ -1,6 +1,6 @@
-# NestIt — rules for every AI agent working in this repo
+# Incola — rules for every AI agent working in this repo
 
-NestIt (working name) is a flat + flatmate finding website for **Gurugram**, built by a
+Incola is a flat + flatmate finding website for **Gurugram**, built by a
 founder plus AI agents. Website first; mobile apps later.
 
 ## 1. The decision rule (non-negotiable)
@@ -73,8 +73,21 @@ CONFIDENCE: high | medium | low
 
 ## 7. Working rules
 
-- GitHub: **only** the `makhijafalguni110` account. Never use any other account.
+- GitHub: **only** `makhijafalguni110/Incola`. Never use any other account.
 - Save tokens: small targeted edits, no rewriting whole files, no repeated screenshots,
   sub-agents only for independent parallel work.
 - Log only what really happened. Unknown = "not measured yet", never an estimate dressed
   as a fact.
+
+## 8. Mission Control (log every task)
+
+Dashboard: `mission-control/` (open `mission-control/index.html`, no build needed).
+After every task the Supervisor appends events to `mission-control/data/mission.js`
+(decision / action / issue / review, with both lenses for decisions), updates `phases` and
+`checks` with real results, then runs `node mission-control/scripts/collect-git.mjs .`
+Only log what really happened; token counts only if measured.
+
+## 9. Useful commands
+
+`npm run dev` · `npm run build` · `npm run lint` · `npx tsc --noEmit` · `npm run test:matching`
+· `npm run preview` / `npm run deploy` (Cloudflare). Setup guides: `docs/setup/`.

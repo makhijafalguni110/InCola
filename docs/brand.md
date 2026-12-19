@@ -1,4 +1,4 @@
-# NestIt brand & interaction system (v0 — draft until user interviews)
+# Incola brand & interaction system (v0 — draft until user interviews)
 
 ## Colour (60 / 30 / 10)
 | Token | Hex | Use |

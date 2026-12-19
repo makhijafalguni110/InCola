@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { FlatDetail } from "./FlatDetail";
 
-export const metadata: Metadata = { title: "Flat — NestIt", description: "Flat details, full cost and what we checked." };
+export const metadata: Metadata = { title: "Flat — Incola", description: "Flat details, full cost and what we checked." };
 
 export default function Page() {
   return (

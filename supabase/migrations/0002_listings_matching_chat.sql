@@ -1,4 +1,4 @@
--- NestIt Builds 2+3: verified listings, shortlists, visit requests, reports, matching, masked chat.
+-- Incola Builds 2+3: verified listings, shortlists, visit requests, reports, matching, masked chat.
 -- Run after 0001_init.sql. Every table has RLS. No contact details live on listings.
 
 alter table public.profiles add column is_admin boolean not null default false;      -- founders only

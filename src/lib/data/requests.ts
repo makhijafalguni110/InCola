@@ -2,7 +2,7 @@ import { demoGet, demoSet } from "@/lib/demo-store";
 import type { Report, ShortlistType, VisitRequest } from "@/lib/types";
 import { db, isDemo, newId, requireUser } from "./shared";
 
-/** Visits are arranged by the NestIt team (we call you); no contact details are shared here. */
+/** Visits are arranged by the Incola team (we call you); no contact details are shared here. */
 export async function createVisitRequest(listingId: string, preferredTime: string, note = ""): Promise<VisitRequest> {
   const user = await requireUser();
   const row = { user_id: user.id, listing_id: listingId, preferred_time: preferredTime.trim().slice(0, 200), note: note.trim().slice(0, 1000) || null };

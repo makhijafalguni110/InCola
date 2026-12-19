@@ -52,12 +52,12 @@ export function ReportsQueue() {
   const [error, setError] = useState(false);
   const [dismissed, setDismissed] = useState<string[]>([]);
   const load = useCallback(() => {
-    setError(false); setDismissed(JSON.parse(localStorage.getItem("nestit_dismissed_reports") ?? "[]") as string[]);
+    setError(false); setDismissed(JSON.parse(localStorage.getItem("incola_dismissed_reports") ?? "[]") as string[]);
     Promise.all([adminListReports(), adminListListings()]).then(([r, l]) => { setRows(r); setListings(l); }).catch(() => setError(true));
   }, []);
   useEffect(load, [load]);
   const hide = async (l: Listing) => { await adminUpsertListing({ ...l, status: "hidden" }).catch(() => {}); load(); };
-  const dismiss = (id: string) => { const n = [...dismissed, id]; setDismissed(n); localStorage.setItem("nestit_dismissed_reports", JSON.stringify(n)); };
+  const dismiss = (id: string) => { const n = [...dismissed, id]; setDismissed(n); localStorage.setItem("incola_dismissed_reports", JSON.stringify(n)); };
   if (error) return <ErrorBlock onRetry={load} />;
   if (!rows) return <Skeletons h="h-28" />;
   const open = rows.filter((r) => !dismissed.includes(r.id));

@@ -1,4 +1,4 @@
--- NestIt QA pass on Build 3. Run after 0002. Adds: stronger contact guard, Block, safer start_conversation,
+-- Incola QA pass on Build 3. Run after 0002. Adds: stronger contact guard, Block, safer start_conversation,
 -- visit requests only for visible listings, and a DB-side check that "verified" really means the 25-point checklist.
 
 -- ---------- 1. Contact guard: normalise before matching ----------

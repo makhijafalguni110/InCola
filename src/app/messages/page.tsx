@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { MessagesList } from "./MessagesList";
 
-export const metadata: Metadata = { title: "Messages — NestIt", description: "Your conversations." };
+export const metadata: Metadata = { title: "Messages — Incola", description: "Your conversations." };
 
 export default function Page() {
   return (

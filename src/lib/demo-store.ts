@@ -1,5 +1,5 @@
-// DEMO MODE storage: localStorage with prefix nestit_demo_. Never used when Supabase is configured.
-const P = "nestit_demo_";
+// DEMO MODE storage: localStorage with prefix incola_demo_. Never used when Supabase is configured.
+const P = "incola_demo_";
 
 export function demoGet<T>(key: string): T | null {
   if (typeof window === "undefined") return null;
@@ -17,4 +17,4 @@ export function demoRemove(key: string) {
   window.localStorage.removeItem(P + key);
 }
 
-export const DEMO_USER = { id: "demo-user", email: "demo@nestit.local", name: "Demo User", isDemo: true } as const;
+export const DEMO_USER = { id: "demo-user", email: "demo@incola.local", name: "Demo User", isDemo: true } as const;

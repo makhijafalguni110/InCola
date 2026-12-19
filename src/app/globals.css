@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* NestIt tokens (docs/design/build1-spec.md §1).
+/* Incola tokens (docs/design/build1-spec.md §1).
    Accessibility fix: terracotta text/fills use #B84C33 (5.10:1 on white).
    #C4553A (4.46:1) is kept ONLY for large decorative marks (--c-accent-deco). */
 :root {
@@ -140,15 +140,15 @@ body {
   outline-offset: 2px;
 }
 
-@keyframes nestit-shake {
+@keyframes incola-shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-4px); }
   75% { transform: translateX(4px); }
 }
-.shake { animation: nestit-shake 200ms ease-out; }
+.shake { animation: incola-shake 200ms ease-out; }
 
-@keyframes nestit-spin { to { transform: rotate(360deg); } }
-.spin { animation: nestit-spin 700ms linear infinite; }
+@keyframes incola-spin { to { transform: rotate(360deg); } }
+.spin { animation: incola-spin 700ms linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

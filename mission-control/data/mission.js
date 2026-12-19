@@ -6,7 +6,7 @@
  */
 window.MISSION = {
   project: {
-    name: "NestIt",
+    name: "Incola",
     tagline: "Right place. Right people.",
     github: "makhijafalguni110",
     updated: "2026-12-18T07:05:45Z",

@@ -72,7 +72,7 @@ function Accordion({ title, done, total, children, open: o = false }: { title: s
 }
 
 function Editor({ base, all, onClose }: { base?: Listing; all: Listing[]; onClose: (saved?: boolean) => void }) {
-  const draftKey = `nestit_admin_draft_${base?.id ?? "new"}`;
+  const draftKey = `incola_admin_draft_${base?.id ?? "new"}`;
   const [form, setForm] = useState<Form>(() => {
     if (typeof window !== "undefined") { try { const d = localStorage.getItem(draftKey); if (d) return { ...blank(), ...JSON.parse(d) } as Form; } catch { /* ignore */ } }
     return base ? fromListing(base) : blank();
@@ -161,7 +161,7 @@ function Editor({ base, all, onClose }: { base?: Listing; all: Listing[]; onClos
         <Field label="Sector" {...g("sector")} req options={[["", "Choose a sector"], ...SECTORS.map((s): [string, string] => [s, s])]} />
         <Field label="Locality" {...g("locality")} req />
         <Field label="Available from" {...g("available_from")} type="date" />
-        <Field label="Host account id (optional)" {...g("host_profile_id")} hint="Only if the host has a NestIt account." />
+        <Field label="Host account id (optional)" {...g("host_profile_id")} hint="Only if the host has a Incola account." />
         <label className="flex min-h-12 items-center gap-3"><input type="checkbox" checked={!!form.sample} onChange={(e) => set("sample", e.target.checked ? "1" : "")} className="h-5 w-5 accent-[var(--c-ink)]" />Sample listing (shows a Sample tag)</label>
       </Accordion>
 
@@ -193,7 +193,7 @@ function Editor({ base, all, onClose }: { base?: Listing; all: Listing[]; onClos
         <Field label="Description" {...g("description")} textarea />
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="secondary" loading={busy === "ai"} disabled={!form.sector || !form.rent} onClick={aiDescribe}>{busy === "ai" ? "Drafting…" : "Write description with AI"}</Button>
-          {aiDraft && <span className="text-sm text-ink-2">{aiDraft.used ? "AI draft by NestIt AI. " : "Template draft. "}Edit before saving.</span>}
+          {aiDraft && <span className="text-sm text-ink-2">{aiDraft.used ? "AI draft by Incola AI. " : "Template draft. "}Edit before saving.</span>}
         </div>
         <p className="text-xs text-ink-2">Only flat facts are sent. Never the owner&apos;s name or phone.</p>
         <Button variant="secondary" loading={busy === "check"} onClick={check}>Check listing</Button>

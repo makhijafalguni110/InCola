@@ -1,4 +1,4 @@
-# NestIt Build 1 — Design Spec (v1)
+# Incola Build 1 — Design Spec (v1)
 Owner: ux-designer · Date: 2026-12-18 · Stack: Next.js App Router, Tailwind v4 (`@theme`), Motion · Questions: `src/content/questions.ts`
 
 ## 1. Visual direction
@@ -36,19 +36,19 @@ Focus ring: 2px `--c-accent` + 2px white offset. Layout max width 1120px; 4-col 
 Motion global: 150–300 ms, `ease-out`; only `opacity` and `transform` (cheap on mid-range Android). `prefers-reduced-motion`: replace all movement with an instant state change or a 100 ms opacity fade; progress fills jump to value. Use Motion's `useReducedMotion`.
 
 ### 2.1 Landing page (`/`)
-1. **Header** (sticky, white, 1px bottom rule): wordmark "NestIt" left; mobile right: "Sign in" text link; desktop: links "How it works", "Verification", "For owners", then "Sign in" and primary button "Get started".
+1. **Header** (sticky, white, 1px bottom rule): wordmark "Incola" left; mobile right: "Sign in" text link; desktop: links "How it works", "Verification", "For owners", then "Sign in" and primary button "Get started".
 2. **Hero.** H1: **"Right place. Right people."** Sub: "Verified flats and flatmates in Gurugram. Every flat visited by us. ₹0 brokerage." Primary button: "Get started". Secondary text link: "See how we verify". Beneath on mobile (beside on desktop, 7/5 split): real photo placeholder "PHOTO: a founder and an owner at the door of a verified flat". Overlaid small VerifiedBadge: "Visited 12 Dec 2026 · by Aman" (sample, labelled as example in caption). Trust strip under CTA, plain text, hairline separators: "₹0 brokerage · Full monthly cost shown up front · Real people on call".
 3. **"Every flat visited by us."** Sub: "Before a flat goes live, one of us goes there. We take the photos, measure the rooms and check the papers. You only see flats we have seen." Three numbered steps in a vertical list (no cards): 1 "We meet the owner and check their ID and ownership papers." 2 "We take every photo ourselves and measure each room." 3 "We check locks, water, power and the lift, then publish with the date and our name." Footnote, honest: "We don't come along on your visits. For any visit, call us and we'll pick up." Photo strip: 3 placeholders (laser tape on a wall; checklist on a phone; main-door lock).
 4. **"The full monthly cost, before you call."** Left: copy "No surprises on deposit, maintenance or electricity. Every listing shows all of it." Right: CostCard preview (sample, tagged "Example"): ≈ ₹18,400 / month all-in · ≈ ₹52,800 to move in · Rent ₹14,000 · Deposit ₹28,000 (2 months) · Maintenance ₹2,200, tenant pays · Electricity: prepaid meter, ₹8 / unit · Brokerage ₹0. Link "How we work this out" expands working (accordion, 200 ms height via grid-rows).
 5. **How it works** — tabs/segmented control "I'm looking" | "I'm renting out" (default looking; on desktop show both columns, no tabs). Looking, 4 steps: "Tell us what you need" · "Answer 12 short questions about daily life" · "See flats and people that fit, with reasons" · "Visit, then decide. No token before you see it." Owners / room-hosts, **3 steps, 20px text, one button**: "1. Call or message us." · "2. We visit your flat and check the papers." · "3. We list it. You meet people we've matched." Button: "Talk to us about my flat" (opens SupportSheet).
 6. **Matching teaser.** H2: "Match on how you live, not how you say you live." Body: "Instead of 'do you smoke?', we ask what you'd do on a Friday night. Then we show why two people fit." Show one OptionCard demo (static): scenario "It's Friday 11pm. What's happening in your flat?" and a sample explanation line below: "You both sleep before midnight. You differ on guests." Button: "Try the questions".
 7. **Human support block** (paper background). H2: "Stuck? Talk to a person." Sub: "10am–8pm, Monday to Saturday. We reply within 2 hours." Three rows with 48px tap targets: "Call us" (tel), "WhatsApp us" (wa.me), "Email us" (mailto). Phone/email values from env config; show "Number coming soon" if unset.
-8. **Footer** (ink background, white text): wordmark, "Gurugram only, for now.", links Privacy, Terms, Report a listing, Contact, support hours. Line: "NestIt is in early testing. Listings are added by our founders after a visit."
+8. **Footer** (ink background, white text): wordmark, "Gurugram only, for now.", links Privacy, Terms, Report a listing, Contact, support hours. Line: "Incola is in early testing. Listings are added by our founders after a visit."
 
 Image states: placeholder grey `--c-paper` with caption; real images `loading=lazy` (hero eager), fixed aspect ratio (no layout shift). Error: image hidden, caption stays.
 
 ### 2.2 Sign-in (`/sign-in`)
-Single column, max 400px. H1 "Sign in to NestIt". Sub "No password needed." Primary full-width: "Continue with Google". Divider "or". Label "Phone number" with fixed "+91" prefix, input `inputmode=tel` 10 digits; button "Send code". After send: 6 single-digit OTP boxes (one input with `autocomplete=one-time-code`, visual boxes), "Verify" button, "Resend code in 30s". Small note, ink-2: "Demo: use code 123456". Legal line: "By continuing you agree to our Terms and Privacy Policy."
+Single column, max 400px. H1 "Sign in to Incola". Sub "No password needed." Primary full-width: "Continue with Google". Divider "or". Label "Phone number" with fixed "+91" prefix, input `inputmode=tel` 10 digits; button "Send code". After send: 6 single-digit OTP boxes (one input with `autocomplete=one-time-code`, visual boxes), "Verify" button, "Resend code in 30s". Small note, ink-2: "Demo: use code 123456". Legal line: "By continuing you agree to our Terms and Privacy Policy."
 States: sending (button shows spinner, disabled); wrong code: "That code isn't right. Try again." (error colour, box shake 200 ms translateX ±4px, none under reduced motion); invalid number: "Enter a 10-digit mobile number." Google fails: "Couldn't sign in with Google. Try again or use your phone."
 
 ### 2.3 Onboarding (`/onboarding`)
@@ -71,7 +71,7 @@ Fixed bottom-right (mobile: bottom-right, 16px inset, above safe area), ink pill
 | Component | Props | States / notes |
 |---|---|---|
 | `Button` | `variant: primary\|secondary\|ghost\|danger`, `size: md\|lg`, `loading`, `href?`, `icon?` | default, hover (fill darkens to `#9E402A`), pressed (translateY 1px, 100 ms), focus ring, disabled (ink-2 on paper), loading (spinner, label kept). Min height 48, lg 56. One primary per view |
-| `VerifiedBadge` | `date: string`, `verifier: string`, `size?` | sage pill, shield-check line icon, text "NestIt Verified · {date} · {verifier}". Never shown without a real date and name. Tap reveals "What we checked" popover |
+| `VerifiedBadge` | `date: string`, `verifier: string`, `size?` | sage pill, shield-check line icon, text "Incola Verified · {date} · {verifier}". Never shown without a real date and name. Tap reveals "What we checked" popover |
 | `CostCard` | `allIn`, `moveIn`, `rows: {label,value,note?}[]`, `example?` | collapsed (top two figures + 3 rows) / expanded working; brokerage row always "₹0" with sage tick; `example` shows "Example" tag. 1px border, `--r-md` |
 | `ProgressBar` | `value`, `max` | for onboarding steps; fill animates `scaleX` 250 ms; role=progressbar with aria-valuenow |
 | `ProgressRing` | `value`, `max`, `size=56`, `label?` | SVG arc 4px stroke accent on paper track; label "3 of 12" in centre; completion state shows check, sage |

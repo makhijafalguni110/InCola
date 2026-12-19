@@ -37,7 +37,7 @@ export function ListingCard({ listing: l, fit, shortlisted, onToggle, extra }: {
         <p className="mt-3 text-sm text-ink-2">{l.title.replace(/^Sample — /, "")}</p>
         <p className="font-display text-2xl font-bold">≈ {inr(allIn(l))}<span className="text-base font-normal text-ink-2"> / month all-in</span></p>
         <p className="text-sm text-ink-2">{inr(moveInCost(l))} to move in · {l.room_size_sqft} sq ft · {inr(perSqft(l))}/sq ft</p>
-        {l.verified_at && l.verified_by && <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-verified px-3 py-1 text-xs font-medium"><Icon name="shield" size={16} />NestIt Verified · {fmtDate(l.verified_at)} · {l.verified_by}</p>}
+        {l.verified_at && l.verified_by && <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-verified px-3 py-1 text-xs font-medium"><Icon name="shield" size={16} />Incola Verified · {fmtDate(l.verified_at)} · {l.verified_by}</p>}
         {f && (
           <p className="mt-2 inline-flex items-start gap-1.5 text-sm font-medium">
             <Icon name={f.good ? "check" : "tilde"} size={18} className="mt-0.5 shrink-0" />{f.text}

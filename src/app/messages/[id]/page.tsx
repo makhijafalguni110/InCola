@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Thread } from "./Thread";
 
-export const metadata: Metadata = { title: "Chat — NestIt", description: "A conversation." };
+export const metadata: Metadata = { title: "Chat — Incola", description: "A conversation." };
 
 export default function Page() {
   return (

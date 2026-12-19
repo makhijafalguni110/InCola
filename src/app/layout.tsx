@@ -17,7 +17,7 @@ const text = Public_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "NestIt — verified flats and flatmates in Gurugram",
+  title: "Incola — verified flats and flatmates in Gurugram",
   description:
     "Verified flats and flatmates in Gurugram. Every flat visited by us, full monthly cost shown up front, ₹0 brokerage.",
 };

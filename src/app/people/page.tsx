@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { PeopleView } from "./PeopleView";
 
-export const metadata: Metadata = { title: "People who fit how you live — NestIt", description: "Flatmates matched on everyday situations." };
+export const metadata: Metadata = { title: "People who fit how you live — Incola", description: "Flatmates matched on everyday situations." };
 
 export default function Page() {
   return (

@@ -25,7 +25,7 @@ export function AdminView() {
   if (state === "anon") return <div className="py-8"><h1 className="font-display text-2xl font-bold">Sign in to continue</h1><div className="mt-4"><Button href="/signin">Sign in</Button></div></div>;
   if (state === "no") return (
     <div className="py-8"><h1 className="font-display text-2xl font-bold">Founders only</h1>
-      <p className="mt-2 text-ink-2">This area is for the NestIt team. Sorry about that.</p><div className="mt-4"><Button href="/flats">See flats</Button></div></div>
+      <p className="mt-2 text-ink-2">This area is for the Incola team. Sorry about that.</p><div className="mt-4"><Button href="/flats">See flats</Button></div></div>
   );
   return (
     <div>

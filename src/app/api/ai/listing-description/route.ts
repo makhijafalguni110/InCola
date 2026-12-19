@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     `Rent is ₹${f.rent.toLocaleString("en-IN")} a month${f.deposit !== null ? ` with a deposit of ${f.deposit} months` : ""}, and there is no brokerage. ` +
     `${f.water ? `Water: ${f.water}. ` : ""}${f.internet ? `Internet: ${f.internet}. ` : ""}Open to ${f.genderPref}. ` +
     `${f.lockIn !== null ? `Lock-in is ${f.lockIn} months${f.notice !== null ? ` and notice is ${f.notice} days` : ""}. ` : ""}` +
-    `Verified in person by the NestIt team. Check the full cost card for the all-in monthly figure.`;
+    `Verified in person by the Incola team. Check the full cost card for the all-in monthly figure.`;
 
   const ai = await callGemini(
     `Write a 60 to 90 word description of a rental listing for seekers in Gurugram, India. Use ONLY the facts below, in plain honest English. ` +

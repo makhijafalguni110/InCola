@@ -186,7 +186,7 @@ function VisitSheet({ open, onClose, listing }: { open: boolean; onClose: () => 
       {state === "sent" ? (
         <div role="status" className="space-y-3 py-2">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--c-verified-ink)" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
-          <p className="font-semibold">Request sent. NestIt will call you within 2 hours ({SUPPORT.hours}) to confirm a time.</p>
+          <p className="font-semibold">Request sent. Incola will call you within 2 hours ({SUPPORT.hours}) to confirm a time.</p>
           <p className="text-sm text-ink-2">We don&apos;t come along on visits. Call us anytime.</p>
         </div>
       ) : (

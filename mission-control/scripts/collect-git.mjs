@@ -1,5 +1,5 @@
 // Reads real git history from local clones and writes data/git.js for the dashboard.
-// Usage: node scripts/collect-git.mjs ../NestIt ../NestIt-mission-control
+// Usage: node scripts/collect-git.mjs ../Incola ../mission-control
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { basename, resolve } from "node:path";

@@ -16,7 +16,7 @@ export function BlockSheet({ open, onClose, targetId, name, onBlocked }: { open:
     <Sheet open={open} title={`Block ${name}?`} onClose={onClose}
       footer={<div className="flex flex-col gap-2"><Button fullWidth loading={busy} onClick={confirm}>Block {name}</Button><Button fullWidth variant="secondary" onClick={onClose}>Not now</Button></div>}>
       <p>{name} won&apos;t be able to message you, and you won&apos;t see each other in matches. They aren&apos;t told that you blocked them.</p>
-      <p className="mt-2 text-sm text-ink-2">If someone made you feel unsafe, please also use Report so the NestIt team can act.</p>
+      <p className="mt-2 text-sm text-ink-2">If someone made you feel unsafe, please also use Report so the Incola team can act.</p>
       {error && <p role="alert" className="mt-3 text-sm font-medium text-error">We couldn&apos;t block right now. Try again.</p>}
     </Sheet>
   );

@@ -42,7 +42,7 @@ export function Header(props: Props) {
     <header className="sticky top-0 z-20 border-b border-line bg-white">
       <div className="mx-auto flex min-h-14 max-w-[1120px] items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <Link href="/" className="flex min-h-12 items-center font-display text-xl font-bold">NestIt</Link>
+          <Link href="/" className="flex min-h-12 items-center font-display text-xl font-bold">Incola</Link>
           <DemoPill />
         </div>
         {!marketing && <AppNav />}

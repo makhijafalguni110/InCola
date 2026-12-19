@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { ProfileView } from "./ProfileView";
 
-export const metadata: Metadata = { title: "Your profile — NestIt", description: "Your NestIt profile and answers." };
+export const metadata: Metadata = { title: "Your profile — Incola", description: "Your Incola profile and answers." };
 
 export default function ProfilePage() {
   return (

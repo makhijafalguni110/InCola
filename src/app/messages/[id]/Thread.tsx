@@ -59,7 +59,7 @@ function SafetyTips({ onClose }: { onClose: () => void }) {
         <button type="button" onClick={onClose} aria-label="Dismiss safety tips" className="-m-2 grid h-12 w-12 place-items-center"><Icon name="x" /></button></div>
       <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
         <li>Meet in daylight, in a public place first.</li><li>Tell a friend where you&apos;re going.</li><li>Never pay token money before you&apos;ve seen the flat.</li>
-        <li>{SUPPORT.phone ? <a href={`tel:${SUPPORT.phone}`} className="font-semibold underline">Call NestIt anytime</a> : "Call NestIt anytime"}: we&apos;ll pick up.</li>
+        <li>{SUPPORT.phone ? <a href={`tel:${SUPPORT.phone}`} className="font-semibold underline">Call Incola anytime</a> : "Call Incola anytime"}: we&apos;ll pick up.</li>
       </ul>
     </section>
   );
@@ -83,7 +83,7 @@ function Chat({ userId }: { userId: string }) {
   const [offline, setOffline] = useState(false);
   const [shareBusy, setShareBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
-  const tipsKey = `nestit_tips_dismissed_${id}`;
+  const tipsKey = `incola_tips_dismissed_${id}`;
 
   const load = useCallback(() => {
     setError(false);

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { FlatsView } from "./FlatsView";
 
-export const metadata: Metadata = { title: "Verified flats in Gurugram — NestIt", description: "Verified flats in Gurugram with the full monthly cost shown up front." };
+export const metadata: Metadata = { title: "Verified flats in Gurugram — Incola", description: "Verified flats in Gurugram with the full monthly cost shown up front." };
 
 export default function Page() {
   return (

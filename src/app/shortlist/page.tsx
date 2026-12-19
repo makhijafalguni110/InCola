@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { ShortlistView } from "./ShortlistView";
 
-export const metadata: Metadata = { title: "Your shortlist — NestIt", description: "Flats and people you saved, with compare." };
+export const metadata: Metadata = { title: "Your shortlist — Incola", description: "Flats and people you saved, with compare." };
 
 export default function Page() {
   return (

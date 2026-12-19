@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="on-dark bg-ink text-white">
       <div className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
-        <p className="font-display text-2xl font-bold">NestIt</p>
+        <p className="font-display text-2xl font-bold">Incola</p>
         <p className="mt-1 text-white/80">Gurugram only, for now.</p>
         <ul className="mt-6 flex flex-wrap gap-x-6 text-sm">
           {/* Privacy and Terms pages need real legal text before launch: shown as not-yet-available, not as dead links. */}
@@ -16,7 +16,7 @@ export function Footer() {
         </ul>
         <p className="text-sm text-white/80">Support: {SUPPORT.hours}</p>
         <p className="mt-6 border-t border-white/20 pt-4 text-sm text-white/80">
-          NestIt is in early testing. Listings are added by our founders after a visit.
+          Incola is in early testing. Listings are added by our founders after a visit.
         </p>
       </div>
     </footer>

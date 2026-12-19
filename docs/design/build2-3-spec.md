@@ -1,4 +1,4 @@
-# NestIt Builds 2–3 — Design Spec (v1)
+# Incola Builds 2–3 — Design Spec (v1)
 Owner: ux-designer · Date: 2026-12-18 · Reuses `build1-spec.md` tokens, fonts, Button, Chip, CostCard, VerifiedBadge, ProgressRing, SupportSheet. **Change:** primary CTA fill is now `#B84C33` (AA with white text); hover `#9E402A`. Everything else unchanged.
 
 **Global rules.** Mobile-first (4-col, 16px gutters), desktop 12-col, max 1120px. Motion 150–300 ms, `opacity`/`transform` only; reduced-motion = instant state change or 100 ms fade, fills jump. Cards use 1px borders, no shadow. Every state has text, never colour alone. Skeletons = paper blocks (no shimmer under reduced motion). Network errors: "Couldn't load this. Check your connection." + "Try again". Never any paid or promoted placement; no "Featured", no ads, ranking is explainable.
@@ -17,7 +17,7 @@ Owner: ux-designer · Date: 2026-12-18 · Reuses `build1-spec.md` tokens, fonts,
 **Room & terms:** Room size "11 × 10 ft · 110 sq ft · ₹127/sq ft"; Furnishing; Lock-in "6 months"; Notice "1 month"; Available from "1 Jan 2027".
 **Why it fits you:** 3–4 lines, each with icon + text ("Within your budget: ₹18,400 vs ₹20,000", "In your preferred Sector 45", "Fits your gender preference"). Logged-out/no questionnaire: "Answer 12 questions to see why this fits you."
 **Actions:** primary "Request a visit" (full width, sticky bottom on mobile). Secondary "Message host" only if the listing has a host account (else hidden, no disabled button). Tertiary: shortlist heart + "Save", text link "Report this listing".
-**Request-visit Sheet:** title "Request a visit"; "Preferred time" (date chips next 7 days + time chips Morning / Afternoon / Evening, or "Any time"); "Note (optional)" 200 chars; button "Send request". Confirmation (check draws 250 ms): "Request sent. NestIt will call you within 2 hours (10am–8pm, Mon–Sat) to confirm a time." + "We don't come along on visits. Call us anytime." Error: "We couldn't send that. Try again." (keeps inputs).
+**Request-visit Sheet:** title "Request a visit"; "Preferred time" (date chips next 7 days + time chips Morning / Afternoon / Evening, or "Any time"); "Note (optional)" 200 chars; button "Send request". Confirmation (check draws 250 ms): "Request sent. Incola will call you within 2 hours (10am–8pm, Mon–Sat) to confirm a time." + "We don't come along on visits. Call us anytime." Error: "We couldn't send that. Try again." (keeps inputs).
 **Report Sheet:** radio "Not as shown / Asked for token money / Seems to be a broker / Other" + note; confirm "Thanks. We'll check this within 24 hours."
 **Loading:** skeleton gallery + rows. Not found / expired: "This flat is no longer listed." + "See other flats".
 
@@ -26,7 +26,7 @@ Owner: ux-designer · Date: 2026-12-18 · Reuses `build1-spec.md` tokens, fonts,
 **PersonCard** content: ring "82%" (fills on view, 300 ms stroke), "Riya", "Product designer · Sector 45, 56", "Budget ₹15,000–₹20,000", then top-3 reasons (see ReasonList), buttons "Message" (primary) and heart shortlist. Card taps through to `/people/[id]`.
 
 ## 4. `/people/[id]`
-**Order:** back; header (ring large 80px, first name, occupation, sectors, budget, move-in month); "Based on 12 everyday situations" line; optional AI sentence in paper box labelled small ink-2 "Summary by NestIt AI" (only when generated; generated from anonymised answers, never names); three groups:
+**Order:** back; header (ring large 80px, first name, occupation, sectors, budget, move-in month); "Based on 12 everyday situations" line; optional AI sentence in paper box labelled small ink-2 "Summary by Incola AI" (only when generated; generated from anonymised answers, never names); three groups:
 - **You match on** (check icon): "You both sleep before midnight."
 - **Close enough** (tilde icon): "You like quiet weekdays; they're fine with occasional music."
 - **Talk about this first** (speech-bubble icon): "You differ on guests. Ask each other how often feels right." Group intro: "Differences aren't dealbreakers. They're good things to talk through."
@@ -40,7 +40,7 @@ Tabs "Flats (3)" | "People (2)" (underline moves 200 ms). Each item = compact ca
 **List:** rows 72px: avatar initial, masked name ("Riya · flatmate" / "Host of Room in Sector 45"), last message preview, time, unread dot (terracotta) + sr text "Unread". Empty: "No messages yet. Find a flat or person you like and say hello." Loading skeleton rows.
 **Thread:** header: back, masked identity (first name + role; "Number hidden"), overflow "Report / Block". Under header, **RevealPanel** (collapsible): "Your number stays hidden until you both choose to share." Button "Share my number". Chips: "You shared", "They shared", "Numbers visible" (each with icon; the state reached shows a check). Tap opens confirm Sheet: "Share your number with Riya? They'll only see it once you've both agreed." Buttons "Share my number" / "Not now". When both: numbers appear with 250 ms fade; chip "Numbers visible"; "Hide again" not offered in v1.
 **Composer:** bottom, textarea + send (48px). Sending: bubble greyed "Sending…"; failed: "Not sent. Tap to retry." If message contains phone/email before both agreed: not sent, inline under composer, `aria-live`: "Looks like there's a phone number or email in this message. For your safety, numbers stay hidden until you both tap Share. Remove it to send." The detected text is underlined; nothing is logged as a violation.
-**Safety tips card** (pinned once at top of new threads, dismissible, reopen via "Safety tips"): "Meet in daylight, in a public place first." · "Tell a friend where you're going." · "Never pay token money before you've seen the flat." · "Call NestIt anytime: we'll pick up." (tel link).
+**Safety tips card** (pinned once at top of new threads, dismissible, reopen via "Safety tips"): "Meet in daylight, in a public place first." · "Tell a friend where you're going." · "Never pay token money before you've seen the flat." · "Call Incola anytime: we'll pick up." (tel link).
 **Report/block Sheet:** reasons + "Block" with "They won't be able to message you." Blocked thread shows "You blocked this person." + "Unblock".
 Realtime: new bubble slides 8px + fade 150 ms. Offline banner "You're offline. Messages will send when you're back."
 

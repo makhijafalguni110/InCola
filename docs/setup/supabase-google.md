@@ -1,10 +1,10 @@
-# Connect NestIt to Supabase and Google sign-in
+# Connect Incola to Supabase and Google sign-in
 
-Time: about 30 minutes. Cost: free. Until you do this, NestIt runs in **demo mode** (fake sign-in, data stored only in your own browser).
+Time: about 30 minutes. Cost: free. Until you do this, Incola runs in **demo mode** (fake sign-in, data stored only in your own browser).
 
 ## A. Create the Supabase project
 1. Go to https://supabase.com and sign up (GitHub or email).
-2. Click **New project**. Name it `nestit`, pick a strong database password (save it somewhere safe), choose the region closest to India (Mumbai / ap-south-1), and pick the **Free** plan.
+2. Click **New project**. Name it `incola`, pick a strong database password (save it somewhere safe), choose the region closest to India (Mumbai / ap-south-1), and pick the **Free** plan.
 3. Wait about 2 minutes until the project dashboard opens.
 
 ## B. Create the tables
@@ -14,8 +14,8 @@ Time: about 30 minutes. Cost: free. Until you do this, NestIt runs in **demo mod
 6b. **Run migration 0002 too** (listings, shortlists, visit requests, reports, matching, chat): SQL Editor -> **New query**, paste all of `supabase/migrations/0002_listings_matching_chat.sql`, **Run**. Run it once only, after 0001. You should now also see `listings`, `shortlists`, `visit_requests`, `reports`, `conversations`, `messages`, `contact_reveals`.
 
 ## C. Create the Google sign-in key
-7. Go to https://console.cloud.google.com and sign in. Create a new project (top bar -> New Project -> name it `NestIt`).
-8. Search for **OAuth consent screen** -> choose **External** -> fill in app name `NestIt`, your support email, and developer email -> Save. Under Scopes keep the defaults (email, profile, openid). Add yourself as a test user while testing.
+7. Go to https://console.cloud.google.com and sign in. Create a new project (top bar -> New Project -> name it `Incola`).
+8. Search for **OAuth consent screen** -> choose **External** -> fill in app name `Incola`, your support email, and developer email -> Save. Under Scopes keep the defaults (email, profile, openid). Add yourself as a test user while testing.
 9. Go to **Credentials** -> **Create credentials** -> **OAuth client ID** -> Application type **Web application**.
 10. Back in Supabase: **Authentication** -> **Providers** -> **Google**. Copy the **Callback URL** shown there (looks like `https://xxxx.supabase.co/auth/v1/callback`).
 11. In Google, under **Authorized redirect URIs**, paste that Callback URL. Click **Create**. Copy the **Client ID** and **Client secret**.

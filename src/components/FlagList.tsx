@@ -16,7 +16,7 @@ export function FlagList({ flags, aiUsed }: { flags: Flag[]; aiUsed?: boolean })
           ))}
         </ul>
       )}
-      {aiUsed && <p className="mt-2 text-xs text-ink-2">Wording checks by NestIt AI</p>}
+      {aiUsed && <p className="mt-2 text-xs text-ink-2">Wording checks by Incola AI</p>}
     </div>
   );
 }

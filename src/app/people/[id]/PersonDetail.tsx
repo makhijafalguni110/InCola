@@ -56,7 +56,7 @@ function Detail() {
         </div>
       </div>
       <p className="mt-4 text-sm text-ink-2">Based on {p.compared} of 12 everyday situations.</p>
-      {ai && <div className="mt-4 rounded-md bg-paper p-4"><p>{ai}</p><p className="mt-2 text-xs text-ink-2">Summary by NestIt AI</p></div>}
+      {ai && <div className="mt-4 rounded-md bg-paper p-4"><p>{ai}</p><p className="mt-2 text-xs text-ink-2">Summary by Incola AI</p></div>}
       <div className="mt-6 space-y-6">
         {GROUPS.map((g) => {
           const items = p.reasons.filter((r) => r.kind === g.kind);

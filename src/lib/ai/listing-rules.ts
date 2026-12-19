@@ -34,7 +34,7 @@ export function ruleFlags(l: CheckInput, known: KnownListing[]): Flag[] {
   if (PHONE.test(text)) flags.push({ severity: "high", message: "Text contains a phone number. Listings must not carry contact details; contacts stay masked." });
   if (EMAIL.test(text)) flags.push({ severity: "high", message: "Text contains an email address. Listings must not carry contact details." });
   for (const [re, word] of BROKER_WORDS) {
-    if (re.test(text)) flags.push({ severity: "high", message: `Text mentions "${word}". NestIt is no-broker and ₹0 brokerage; no token before a visit. Reword or remove.` });
+    if (re.test(text)) flags.push({ severity: "high", message: `Text mentions "${word}". Incola is no-broker and ₹0 brokerage; no token before a visit. Reword or remove.` });
   }
 
   if (l.deposit_months > 2) {

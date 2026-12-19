@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 
-const out = mkdtempSync(join(tmpdir(), "nestit-match-"));
+const out = mkdtempSync(join(tmpdir(), "incola-match-"));
 const compile = (src, name, fix = (s) => s) => {
   const js = ts.transpileModule(readFileSync(src, "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
   writeFileSync(join(out, name), fix(js));

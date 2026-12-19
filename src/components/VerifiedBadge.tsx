@@ -16,7 +16,7 @@ export function VerifiedBadge({ date, verifier, size = "md" }: { date: string; v
         className={`inline-flex min-h-12 items-center gap-1.5 rounded-full bg-verified px-3.5 font-medium text-ink ${size === "sm" ? "text-xs" : "text-sm"}`}
       >
         <Icon name="shield" size={size === "sm" ? 16 : 18} />
-        NestIt Verified · {date} · {verifier}
+        Incola Verified · {date} · {verifier}
       </button>
       {open && (
         <div id={id} role="region" aria-label="What we checked" className="absolute left-0 top-full z-10 mt-2 w-72 rounded-md border border-line bg-white p-4 text-sm text-ink">

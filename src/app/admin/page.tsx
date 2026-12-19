@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { AdminView } from "./AdminView";
 
-export const metadata: Metadata = { title: "Admin — NestIt", description: "Founders only." };
+export const metadata: Metadata = { title: "Admin — Incola", description: "Founders only." };
 
 export default function Page() {
   return (

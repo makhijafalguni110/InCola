@@ -16,7 +16,7 @@ import { getMyAnswers, getMyProfile, saveMyAnswers, saveMyProfile } from "@/lib/
 import type { Answers, AppUser, Profile, Role } from "@/lib/types";
 import { SECTORS, ROLES, inr, isHostRole, lifestyleChips, nextMonths, shuffledOptions } from "./helpers";
 
-const DRAFT_KEY = "nestit_onboarding_draft";
+const DRAFT_KEY = "incola_onboarding_draft";
 type Screen = "role" | "basics" | "questions" | "done" | "hostContact";
 
 type Draft = {
@@ -185,7 +185,7 @@ export function Onboarding() {
     <div>
       <label className="flex cursor-pointer items-start gap-3 py-2">
         <input type="checkbox" checked={d.consent} onChange={(e) => patch({ consent: e.target.checked })} className="mt-1 h-6 w-6 shrink-0 accent-[var(--c-ink)]" aria-describedby="consent-err" />
-        <span className="text-sm">I agree to NestIt storing and using these details to match me with flats and flatmates. My phone and email stay hidden until both sides agree to connect.</span>
+        <span className="text-sm">I agree to Incola storing and using these details to match me with flats and flatmates. My phone and email stay hidden until both sides agree to connect.</span>
       </label>
       <p id="consent-err" aria-live="polite" className="min-h-5 text-sm font-medium text-error">{errors.consent}</p>
     </div>
